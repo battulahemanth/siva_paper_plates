@@ -63,6 +63,14 @@
   color: #d33;
 }
 
+.whatsapp-note {
+  margin: -10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
 .summary-item,
 .checkout-summary .cart-total {
   display: flex;
