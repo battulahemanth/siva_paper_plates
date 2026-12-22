@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import "./Checkout.css";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
+import { businessWhatsApp } from "../data/storeContact";
 
 function Checkout() {
 
@@ -10,8 +11,7 @@ function Checkout() {
 
   const {
     cart,
-    cartTotal,
-    clearCart
+    cartTotal
   } = useCart();
 
   const [form, setForm] = useState({
@@ -23,7 +23,6 @@ function Checkout() {
     pincode: ""
   });
 
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
   const handleChange = (e) => {
@@ -33,8 +32,9 @@ function Checkout() {
     });
   };
 
-  const placeOrder = async (e) => {
+  const placeOrder = (e) => {
     e.preventDefault();
+    setError("");
 
     if (cart.length === 0) {
       setError("Your cart is empty.");
@@ -51,69 +51,30 @@ function Checkout() {
       return;
     }
 
-    setLoading(true);
-    setError("");
+    const orderId = `SIVA${Date.now()}`;
+    const productLines = cart.map((item, index) =>
+      `${index + 1}. ${item.name}\n   Quantity: ${item.quantity}\n   Price: ₹${item.price} each\n   Subtotal: ₹${item.price * item.quantity}`
+    );
+    const message = [
+      "*New order request - Siva Plates*",
+      `Order reference: ${orderId}`,
+      "",
+      "*Customer details*",
+      `Name: ${form.name}`,
+      `Phone: ${form.phone}`,
+      `Email: ${form.email || "Not provided"}`,
+      `Delivery address: ${form.address}, ${form.city}, ${form.pincode}`,
+      "",
+      "*Products*",
+      ...productLines,
+      "",
+      `*Items total: ₹${cartTotal}*`,
+      "Payment: Cash on Delivery",
+    ].join("\n");
 
-    const order = {
-      orderId: "SIVA" + Date.now(),
-      customerName: form.name,
-      phone: form.phone,
-      email: form.email,
-      address: form.address,
-      city: form.city,
-      pincode: form.pincode,
-      products: cart.map(item => ({
-        id: item.id,
-        name: item.name,
-        price: item.price,
-        quantity: item.quantity
-      })),
-      total: cartTotal,
-      paymentMethod: "Cash on Delivery",
-      status: "Pending",
-      orderDate: new Date().toISOString()
-    };
-
-    try {
-      const scriptURL =
-        import.meta.env.VITE_GOOGLE_SCRIPT_URL;
-
-      if (!scriptURL) {
-        throw new Error(
-          "Google Sheets URL is not configured."
-        );
-      }
-
-      const response = await fetch(scriptURL, {
-        method: "POST",
-        body: new URLSearchParams({
-          data: JSON.stringify(order)
-        })
-      });
-
-      if (!response.ok) {
-        throw new Error("Unable to submit order.");
-      }
-
-      const result = await response.json();
-
-      if (result.success !== true) {
-        throw new Error(
-          result.message || "Order submission failed."
-        );
-      }
-
-      clearCart();
-
-      navigate("/order-success", {
-        state: { order }
-      });
-
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
+    const whatsappUrl =
+      `https://wa.me/${businessWhatsApp}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
 
   if (cart.length === 0) {
@@ -214,10 +175,13 @@ function Checkout() {
             <button
               type="submit"
               className="checkout-btn"
-              disabled={loading}
             >
-              {loading ? "Placing Order..." : "Place Order"}
+              Send Order via WhatsApp
             </button>
+            <p className="whatsapp-note">
+              WhatsApp opens with your order details ready. Review the message
+              and tap Send to submit your order.
+            </p>
 
           </div>
 

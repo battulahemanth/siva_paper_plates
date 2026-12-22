@@ -1,11 +1,10 @@
 import { useRef, useState } from 'react'
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { businessPhone, businessWhatsApp } from '../data/storeContact'
 import './Contact.css'
 
 const contactEmail = 'localmarket17@gmail.com'
-const contactPhone = '9966284758'
-const whatsappNumber = `91${contactPhone}`
 
 function Contact() {
   const formRef = useRef(null)
@@ -72,7 +71,7 @@ function Contact() {
 
           <a
             className="contact-method"
-            href={`https://wa.me/${whatsappNumber}`}
+            href={`https://wa.me/${businessWhatsApp}`}
             target="_blank"
             rel="noreferrer"
           >
@@ -81,7 +80,7 @@ function Contact() {
             </span>
             <span>
               <small>Call or WhatsApp</small>
-              <strong>+91 {contactPhone}</strong>
+              <strong>+91 {businessPhone}</strong>
             </span>
           </a>
 
@@ -143,7 +142,7 @@ function Contact() {
             </button>
             <a
               className="contact-whatsapp-button"
-              href={`https://wa.me/${whatsappNumber}?text=${messageText}`}
+              href={`https://wa.me/${businessWhatsApp}?text=${messageText}`}
               target="_blank"
               rel="noreferrer"
               onClick={openWhatsApp}
