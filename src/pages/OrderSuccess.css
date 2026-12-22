@@ -1,0 +1,18 @@
+.success-page {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.success-page > svg {
+  color: var(--primary);
+}
+
+.success-details {
+  max-width: 450px;
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: left;
+  line-height: 2;
+}

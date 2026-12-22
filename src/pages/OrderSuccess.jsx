@@ -1,5 +1,6 @@
 
 import React from "react";
+import "./OrderSuccess.css";
 import { Link, useLocation } from "react-router-dom";
 import { CheckCircle } from "lucide-react";
 

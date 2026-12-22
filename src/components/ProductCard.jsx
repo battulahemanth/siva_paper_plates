@@ -1,5 +1,6 @@
 
 import React from "react";
+import "./ProductCard.css";
 import { ShoppingCart, CheckCircle } from "lucide-react";
 import { useCart } from "../context/CartContext";
 

@@ -1,5 +1,6 @@
 
 import React from "react";
+import "./Cart.css";
 import { Link, useNavigate } from "react-router-dom";
 import { Trash2, Plus, Minus, ShoppingBag } from "lucide-react";
 import { useCart } from "../context/CartContext";

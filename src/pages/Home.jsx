@@ -1,6 +1,8 @@
 
 import React from "react";
+import "./Home.css";
 import { Link } from "react-router-dom";
+import heroPlateImage from "../assets/heropic.jpeg";
 import products from "../data/products";
 import ProductCard from "../components/ProductCard";
 import { Leaf, Truck, ShieldCheck } from "lucide-react";
@@ -29,6 +31,12 @@ function Home() {
             Shop Now
           </Link>
 
+        </div>
+        <div className="hero-visual">
+          <img
+            src={heroPlateImage}
+            alt="Green disposable plate from Siva Plates"
+          />
         </div>
       </section>
 
