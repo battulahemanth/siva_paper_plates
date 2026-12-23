@@ -23,9 +23,9 @@ function OrderSuccess() {
 
       <CheckCircle size={75} />
 
-      <h1>Order Placed Successfully!</h1>
+      <h1>Order Ready in WhatsApp!</h1>
 
-      <p>Thank you for shopping with Siva Plates.</p>
+      <p>Your cart has been cleared. Tap Send in WhatsApp to complete your order.</p>
 
       <div className="success-details">
 

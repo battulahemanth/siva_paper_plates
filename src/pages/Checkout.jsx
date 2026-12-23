@@ -11,7 +11,8 @@ function Checkout() {
 
   const {
     cart,
-    cartTotal
+    cartTotal,
+    clearCart
   } = useCart();
 
   const [form, setForm] = useState({
@@ -75,6 +76,18 @@ function Checkout() {
     const whatsappUrl =
       `https://wa.me/${businessWhatsApp}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+    clearCart();
+    navigate("/order-success", {
+      state: {
+        order: {
+          orderId,
+          customerName: form.name,
+          phone: form.phone,
+          total: cartTotal
+        }
+      }
+    });
   };
 
   if (cart.length === 0) {
